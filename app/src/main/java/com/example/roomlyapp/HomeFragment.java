@@ -41,19 +41,19 @@ public class HomeFragment extends Fragment {
         };
 
         String[] locations = {
-            "Orlando, FL", "Oviedo, FL", "Winter Park, FL", "Orlando,FL"
+                "Orlando, FL", "Oviedo, FL", "Winter Park, FL", "Orlando,FL"
         };
 
         String[] tags1 = {
-            "Clean", "Night Owl", "Quiet", "Pet friendly"
+                "Clean", "Night Owl", "Quiet", "Pet friendly"
         };
 
         String[] tags2 = {
-            "Student", "Non-smoker", "Clean", "Quiet"
+                "Student", "Non-smoker", "Clean", "Quiet"
         };
 
         String[] matches = {
-            "92% Match", "44% Match", "68% Match", "70% Match"
+                "92% Match", "44% Match", "68% Match", "70% Match"
         };
 
         RecyclerView rv = inflatedView.findViewById(R.id.rvProfiles);

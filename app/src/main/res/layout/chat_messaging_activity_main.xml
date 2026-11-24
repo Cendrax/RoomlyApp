@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
-    android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".MainActivity">
 
@@ -69,6 +68,7 @@
 
         <!-- Profile section (centered in the free space) -->
         <LinearLayout
+            android:id="@+id/profileSection"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -168,6 +168,16 @@
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
         </LinearLayout>
+
+        <!-- Message list (hidden until the first message is sent) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMessages"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:padding="8dp"
+            android:visibility="gone" />
 
         <!-- Suggestions -->
         <LinearLayout
@@ -276,7 +286,8 @@
                     android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Send"
-                    android:src="@drawable/ic_send" />
+                    android:src="@drawable/ic_send"
+                    app:tint="#000000" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
