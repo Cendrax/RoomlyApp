@@ -41,7 +41,7 @@ public class HomeFragment extends Fragment {
         };
 
         String[] locations = {
-            "Orlando, FL", "Oviedo, FL", "Winter Park, FL", "Orlando,FL"
+            "Orlando, FL", "Oviedo, FL", "Winter Park, FL", "Orlando, FL"
         };
 
         String[] tags1 = {
@@ -62,7 +62,7 @@ public class HomeFragment extends Fragment {
         java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
             java.util.List<Profile> profileList = db.profileDAO().getProfiles();
 
-            requireActivity().runOnUiThread(() -> {
+            rv.post(() -> {
                 if (profileList != null && !profileList.isEmpty()) {
                     // display profiles from database
                     rv.setAdapter(new ProfileAdapter(profileList));
@@ -80,6 +80,16 @@ public class HomeFragment extends Fragment {
                 ((MainActivity) requireActivity()).navigateTo(ChatListFragment.class, true);
             }
         });
+
+        //navigate to profile
+        inflatedView.findViewById(R.id.profileIconButton).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ((MainActivity) requireActivity()).navigateTo(ProfileFragment.class, true);
+            }
+        });
+
+        //navigate to
 
         //night mode
         nightToggle.setChecked(AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES);
