@@ -20,5 +20,9 @@ public interface UserDAO {
     User getUser(int id);
     @Query("Select * from User")
     List<User> getUsers();
+    @Query("Select * from User where username = :username and password = :password limit 1")
+    User login(String username, String password);
+    @Query("Select * from User where username = :username limit 1")
+    User getUserByUsername(String username);
 
 }

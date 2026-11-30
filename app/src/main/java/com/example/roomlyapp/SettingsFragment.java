@@ -53,9 +53,9 @@ public class SettingsFragment extends Fragment {
                 Executors.newSingleThreadExecutor().execute(() -> {
 
                     User u = new User("admin", "Admin", "Account", 99, "email.com", "admin", "");
-                    Profile p = new Profile(1, "test bio", "Around", "tag 1 test", 2016, 100);
-                    db.profileDAO().insertProfile(p);
-
+                    //Profile p = new Profile(1, "test bio", "Around", "tag 1 test", 2016, 100);
+                    //db.profileDAO().insertProfile(p);
+                    ((MainActivity) requireActivity()).navigateTo(CreateProfileFragment.class, true);
                 });
             }
         });
