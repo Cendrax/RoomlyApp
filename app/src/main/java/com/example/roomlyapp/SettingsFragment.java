@@ -9,6 +9,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
+import java.util.concurrent.Executors;
+
 public class SettingsFragment extends Fragment {
 
     public SettingsFragment() {
@@ -34,13 +36,42 @@ public class SettingsFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View inflatedView = inflater.inflate(R.layout.settings, container, false);
-        Button back = inflatedView.findViewById(R.id.btnBack2);
+        View back = inflatedView.findViewById(R.id.btnBack2);
+        Button createProfile = inflatedView.findViewById(R.id.createProfile);
+
         back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 ((MainActivity) requireActivity()).navigateTo(HomeFragment.class, false);
             }
         });
+
+        createProfile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                RoomlyDatabase db = RoomlyDatabase.getInstance(requireContext());
+                Executors.newSingleThreadExecutor().execute(() -> {
+
+                    User u = new User("admin", "Admin", "Account", 99, "email.com", "admin", "");
+                    Profile p = new Profile(1, "test bio", "Around", "tag 1 test", 2016, 100);
+                    db.profileDAO().insertProfile(p);
+
+                });
+            }
+        });
+
+        Button survey = inflatedView.findViewById(R.id.editSurvey);
+
+        survey.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ((MainActivity) requireActivity()).navigateTo(SurveyFragment.class, true);
+
+            }
+        });
+
         return inflatedView;
+
+
     }
 }

@@ -7,6 +7,22 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+    <Button
+        android:id="@+id/createProfile"
+        android:layout_width="262dp"
+        android:layout_height="71dp"
+        android:layout_marginStart="129dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="129dp"
+        android:background="@drawable/rounded_box_sharp"
+        android:text="Create Profile"
+        android:textAlignment="center"
+        android:textSize="30sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.504"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editSurvey" />
+
     <ImageButton
         android:id="@+id/btnBack2"
         android:layout_width="48dp"
@@ -187,13 +203,14 @@
         android:layout_width="153dp"
         android:layout_height="72dp"
         android:layout_marginStart="129dp"
-        android:layout_marginTop="36dp"
+        android:layout_marginTop="144dp"
         android:layout_marginEnd="129dp"
         android:background="@drawable/rounded_box_sharp"
         android:text="Logout"
         android:textAlignment="center"
         android:textSize="30sp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/editSurvey" />
 

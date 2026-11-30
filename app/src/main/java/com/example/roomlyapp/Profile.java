@@ -13,28 +13,32 @@ public class Profile {
     String location;
     String tag1;
     String tag2;
-    String tag3;
+    int matchPercent;
     int grad;
 
-    public Profile (int userID, String bio, String location, String[] tags, int grad) {
+    public Profile() {
+
+    }
+
+    public Profile (int userID, String bio, String location, String[] tags, int grad, int matchPercent) {
         this.userID = userID;
         this.bio = bio;
         this.location = location;
         this.tag1 = tags[0];
         this.tag2 = tags[1];
-        this.tag3 = tags[2];
         this.grad = grad;
+        this.matchPercent = matchPercent;
     }
 
-    // prefer having 3 tags, maybe enforce 3 tags
-    public Profile (int userID, String bio, String location, String tag, int grad) {
+    // prefer having 2 tags, maybe enforce 2 tags
+    public Profile (int userID, String bio, String location, String tag, int grad, int matchPercent) {
         this.userID = userID;
         this.bio = bio;
         this.location = location;
         this.tag1 = tag;
         this.tag2 = "no tag2!";
-        this.tag3 = "no tag3!";
         this.grad = grad;
+        this.matchPercent = matchPercent;
     }
 
 }

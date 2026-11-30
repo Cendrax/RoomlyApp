@@ -58,7 +58,20 @@ public class HomeFragment extends Fragment {
 
         RecyclerView rv = inflatedView.findViewById(R.id.rvProfiles);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rv.setAdapter(new ProfileAdapter(names, locations, tags1, tags2, matches));
+        RoomlyDatabase db = RoomlyDatabase.getInstance(requireContext());
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            java.util.List<Profile> profileList = db.profileDAO().getProfiles();
+
+            requireActivity().runOnUiThread(() -> {
+                if (profileList != null && !profileList.isEmpty()) {
+                    // display profiles from database
+                    rv.setAdapter(new ProfileAdapter(profileList));
+                } else {
+                    // load dummy data
+                    rv.setAdapter(new ProfileAdapter(names, locations, tags1, tags2, matches));
+                }
+            });
+        });
 
         //navigate to chat screen
         inflatedView.findViewById(R.id.chatButton).setOnClickListener(new View.OnClickListener() {
@@ -92,6 +105,19 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View view) {
                 drawer.closeDrawer(GravityCompat.START);
+            }
+        });
+
+        nav.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@androidx.annotation.NonNull MenuItem menuItem) {
+                int itemId = menuItem.getItemId();
+                if (itemId == R.id.nav_settings) {
+                    drawer.closeDrawer(GravityCompat.START);
+                    ((MainActivity) requireActivity()).navigateTo(SettingsFragment.class, true);
+                    return true;
+                }
+                return false;
             }
         });
 
