@@ -35,30 +35,11 @@ public class HomeFragment extends Fragment {
         Switch nightToggle = nightItem.getActionView().findViewById(R.id.nightModeToggle);
         DrawerLayout drawer = inflatedView.findViewById(R.id.drawerLayout);
 
-        //database user data
-        String[] names = {
-                "Test", "Test2", "Test3", "Test1BillionTrillion"
-        };
-
-        String[] locations = {
-                "Orlando, FL", "Oviedo, FL", "Winter Park, FL", "Orlando,FL"
-        };
-
-        String[] tags1 = {
-                "Clean", "Night Owl", "Quiet", "Pet friendly"
-        };
-
-        String[] tags2 = {
-                "Student", "Non-smoker", "Clean", "Quiet"
-        };
-
-        String[] matches = {
-                "92% Match", "44% Match", "68% Match", "70% Match"
-        };
-
+        //profile data now lives in ProfileData.java so the Favorites screen can use it too
         RecyclerView rv = inflatedView.findViewById(R.id.rvProfiles);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rv.setAdapter(new ProfileAdapter(names, locations, tags1, tags2, matches));
+        rv.setAdapter(new ProfileAdapter(requireContext(), ProfileData.names, ProfileData.locations,
+                ProfileData.tags1, ProfileData.tags2, ProfileData.matches));
 
         //navigate to chat screen
         inflatedView.findViewById(R.id.chatButton).setOnClickListener(new View.OnClickListener() {
