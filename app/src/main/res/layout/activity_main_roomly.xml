@@ -96,16 +96,6 @@
                 android:padding="5dp"
                 app:srcCompat="@drawable/chat_icon" />
 
-            <ImageButton
-                android:id="@+id/favoritesButton"
-                android:layout_width="54dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|center"
-                android:layout_weight="0"
-                android:background="#00FFFFFF"
-                android:padding="5dp"
-                app:srcCompat="@drawable/outline_favorite_24" />
-
         </LinearLayout>
 
         <SearchView

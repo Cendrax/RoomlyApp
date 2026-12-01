@@ -40,11 +40,15 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    //switch fragments
+    //switch fragments while passing data to next screen
     public void navigateTo(Class<? extends Fragment> fragmentClass, boolean addToBackStack){
+
+        navigateTo(fragmentClass, null, addToBackStack);
+    }
+    public void navigateTo(Class<? extends Fragment> fragmentClass, Bundle args, boolean addToBackStack){
         FragmentManager fm = getSupportFragmentManager();
         FragmentTransaction ft = fm.beginTransaction();
-        ft.replace(R.id.fragmentContainerView, fragmentClass, null);
+        ft.replace(R.id.fragmentContainerView, fragmentClass, args);
         if(addToBackStack)
             ft.addToBackStack(null);
         ft.commit();

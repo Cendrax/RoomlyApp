@@ -76,6 +76,14 @@ public class HomeFragment extends Fragment {
             }
         });
 
+        //open own profile
+        inflatedView.findViewById(R.id.profileIconButton).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ((MainActivity) requireActivity()).navigateTo(ProfileFragment.class, true);
+            }
+        });
+
         return inflatedView;
     }
 }

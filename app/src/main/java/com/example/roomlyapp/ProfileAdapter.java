@@ -2,6 +2,7 @@ package com.example.roomlyapp;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -81,8 +82,17 @@ public class ProfileAdapter extends RecyclerView.Adapter<ProfileViewHolder> {
         });
 
         holder.itemView.setOnClickListener(v -> {
-            Toast.makeText(v.getContext(), "Opening chat with " + names[position], Toast.LENGTH_SHORT).show();
-            ((MainActivity) v.getContext()).navigateTo(ChatFragment.class, true);
+            int pos = holder.getBindingAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION)
+                return;
+            Bundle args = new Bundle();
+            args.putString(ProfileFragment.ARG_NAME, names[pos]);
+            args.putString(ProfileFragment.ARG_LOCATION, locations[pos]);
+            args.putString(ProfileFragment.ARG_TAG1, tags1[pos]);
+            args.putString(ProfileFragment.ARG_TAG2, tags2[pos]);
+            args.putString(ProfileFragment.ARG_MATCH, matches[pos]);
+            args.putBoolean(ProfileFragment.ARG_IS_OTHER_USER, true);
+            ((MainActivity) v.getContext()).navigateTo(ProfileFragment.class, args, true);
         });
     }
 

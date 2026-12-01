@@ -17,8 +17,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="wrap_content"
             android:gravity="top"
             android:minHeight="320dp"
             android:orientation="vertical">
@@ -97,6 +96,7 @@
                     app:strokeWidth="2dp">
 
                     <TextView
+                        android:id="@+id/tvTag1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingHorizontal="22dp"
@@ -117,6 +117,7 @@
                     app:strokeWidth="2dp">
 
                     <TextView
+                        android:id="@+id/tvTag2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingHorizontal="22dp"
@@ -137,6 +138,7 @@
                     app:strokeWidth="2dp">
 
                     <TextView
+                        android:id="@+id/tvTag3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingHorizontal="22dp"
@@ -147,6 +149,14 @@
                 </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
+            <Button
+                android:id="@+id/btnMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
+                android:text="Message"/>
+
         </LinearLayout>
 
         <!-- Property preview strip -->
@@ -252,7 +262,6 @@
                     android:textColor="#000000"
                     android:textSize="18sp" />
             </com.google.android.material.card.MaterialCardView>
-
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
