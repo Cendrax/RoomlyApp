@@ -1,5 +1,7 @@
 package com.example.roomlyapp;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -8,6 +10,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import java.util.concurrent.Executors;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -60,11 +66,45 @@ public class LoginFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View inflatedView = inflater.inflate(R.layout.login, container, false);
+        EditText usernameEdit = inflatedView.findViewById(R.id.editTextText);
+        EditText passwordEdit = inflatedView.findViewById(R.id.editTextText2);
         Button signIn = inflatedView.findViewById(R.id.button);
+        Button signUp = inflatedView.findViewById(R.id.signUpButton);
+
         signIn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                ((MainActivity) requireActivity()).navigateTo(HomeFragment.class, false);
+                String username = usernameEdit.getText().toString().trim();
+                String password = passwordEdit.getText().toString().trim();
+
+                if (username.isEmpty() || password.isEmpty()) {
+                    Toast.makeText(requireContext(), "Please fill out all fields!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                RoomlyDatabase db = RoomlyDatabase.getInstance(requireContext());
+                Executors.newSingleThreadExecutor().execute(() -> {
+                    User user = db.userDAO().login(username, password);
+
+                    requireActivity().runOnUiThread(() -> {
+                        if (user != null) {
+                            // user exists, store it as logged in user
+                            ((MainActivity) requireActivity()).setCurrentUser(user);
+                            // move to home fragment
+                            ((MainActivity) requireActivity()).navigateTo(HomeFragment.class, false);
+                        } else {
+                            // user doesnt exist
+                            Toast.makeText(requireContext(), "Invalid username or password!", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                });
+            }
+        });
+
+        signUp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ((MainActivity) requireActivity()).navigateTo(SurveyFragment.class, true);
             }
         });
         return inflatedView;
