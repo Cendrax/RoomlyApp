@@ -45,7 +45,6 @@ public class CreateProfileFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         View inflatedView = inflater.inflate(R.layout.fragment_create_profile, container, false);
         EditText bioVal = inflatedView.findViewById(R.id.bioEditText);
         EditText locationVal = inflatedView.findViewById(R.id.locationEditText);
@@ -77,7 +76,7 @@ public class CreateProfileFragment extends Fragment {
                         Executors.newSingleThreadExecutor().execute(() -> {
                             Profile p = new Profile(1, bio, location, tags, grad, 100);
                             db.profileDAO().insertProfile(p);
-                            ((MainActivity) requireActivity()).navigateTo(SettingsFragment.class, false);
+                            ((MainActivity) requireActivity()).navigateTo(HomeFragment.class, false);
                         });
                     }
                 }

@@ -163,7 +163,7 @@
                             android:textSize="20sp" />
 
                         <EditText
-                            android:id="@+id/birthday"
+                            android:id="@+id/age"
                             android:layout_width="0dp"
                             android:layout_height="46dp"
                             android:layout_weight="1"
@@ -184,7 +184,7 @@
                 android:orientation="vertical">
 
                 <Button
-                    android:id="@+id/editSurvey"
+                    android:id="@+id/updateSettings"
                     android:layout_width="match_parent"
                     android:layout_height="58dp"
                     android:background="@drawable/rounded_box_sharp"

@@ -15,7 +15,6 @@ public class User {
 
     // favorites is a single string containing listingIDs delimited by a comma
     String favorites;
-
     public User(String username, String fName, String lName, int age, String email, String password, String favorites) {
         this.username = username;
         this.fName = fName;

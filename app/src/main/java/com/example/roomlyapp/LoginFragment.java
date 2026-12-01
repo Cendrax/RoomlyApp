@@ -1,5 +1,7 @@
 package com.example.roomlyapp;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -76,7 +78,7 @@ public class LoginFragment extends Fragment {
                 String password = passwordEdit.getText().toString().trim();
 
                 if (username.isEmpty() || password.isEmpty()) {
-                    Toast.makeText(requireContext(), "Please fill in all fields", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), "Please fill out all fields!", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -86,11 +88,13 @@ public class LoginFragment extends Fragment {
 
                     requireActivity().runOnUiThread(() -> {
                         if (user != null) {
-                            // user exists
+                            // user exists, store it as logged in user
+                            ((MainActivity) requireActivity()).setCurrentUser(user);
+                            // move to home fragment
                             ((MainActivity) requireActivity()).navigateTo(HomeFragment.class, false);
                         } else {
                             // user doesnt exist
-                            Toast.makeText(requireContext(), "Invalid username or password", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(requireContext(), "Invalid username or password!", Toast.LENGTH_SHORT).show();
                         }
                     });
                 });
