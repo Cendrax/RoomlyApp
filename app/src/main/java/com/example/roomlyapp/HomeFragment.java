@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CompoundButton;
 import android.widget.Switch;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.view.GravityCompat;
@@ -34,6 +35,12 @@ public class HomeFragment extends Fragment {
         MenuItem nightItem = nav.getMenu().findItem(R.id.night_mode_Switch);
         Switch nightToggle = nightItem.getActionView().findViewById(R.id.nightModeToggle);
         DrawerLayout drawer = inflatedView.findViewById(R.id.drawerLayout);
+
+        TextView profileName = inflatedView.findViewById(R.id.profileNameLabel);
+        User currentUser = ((MainActivity) requireActivity()).getCurrentUser();
+        if (currentUser != null) {
+            profileName.setText(currentUser.fName + " " + currentUser.lName);
+        }
 
         //profile data now lives in ProfileData.java so the Favorites screen can use it too
         RecyclerView rv = inflatedView.findViewById(R.id.rvProfiles);
@@ -73,6 +80,19 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View view) {
                 drawer.closeDrawer(GravityCompat.START);
+            }
+        });
+
+        //menu items
+        nav.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@androidx.annotation.NonNull MenuItem menuItem) {
+                if (menuItem.getItemId() == R.id.nav_settings) {
+                    drawer.closeDrawer(GravityCompat.START);
+                    ((MainActivity) requireActivity()).navigateTo(SettingsFragment.class, true);
+                    return true;
+                }
+                return false;
             }
         });
 
