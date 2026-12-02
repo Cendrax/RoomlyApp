@@ -94,7 +94,13 @@
                         android:textSize="10sp" />
                 </LinearLayout>
             </LinearLayout>
-
+            <ImageView
+                android:id="@+id/favoriteProfileImage"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="top"
+                app:srcCompat="@drawable/favorites_icon"
+                />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
