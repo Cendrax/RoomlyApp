@@ -21,6 +21,9 @@ import com.google.android.material.navigation.NavigationView;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
+import java.util.concurrent.Executors;
+
 public class HomeFragment extends Fragment {
 
     public HomeFragment(){
@@ -38,12 +41,47 @@ public class HomeFragment extends Fragment {
 
         TextView profileName = inflatedView.findViewById(R.id.profileNameLabel);
         User currentUser = ((MainActivity) requireActivity()).getCurrentUser();
-        if (currentUser != null) {
-            profileName.setText(currentUser.fName + " " + currentUser.lName);
-        }
-
-        //profile data now lives in ProfileData.java so the Favorites screen can use it too
         RecyclerView rv = inflatedView.findViewById(R.id.rvProfiles);
+        rv.setLayoutManager(new LinearLayoutManager(requireContext()));
+
+        RoomlyDatabase db = RoomlyDatabase.getInstance(requireContext());
+        Executors.newSingleThreadExecutor().execute(() -> {
+            List<Profile> profiles = db.profileDAO().getProfiles();
+
+            if (profiles != null && !profiles.isEmpty()) {
+                int size = profiles.size();
+                String[] names = new String[size];
+                String[] locations = new String[size];
+                String[] tags1 = new String[size];
+                String[] tags2 = new String[size];
+                String[] matches = new String[size];
+
+                for (int i = 0; i < size; i++) {
+                    Profile p = profiles.get(i);
+                    User u = db.userDAO().getUser(p.userID);
+
+                    names[i] = (u != null) ? u.fName + " " + u.lName : "User #" + p.userID;
+                    locations[i] = (p.location != null) ? p.location : "";
+                    tags1[i] = (p.tag1 != null) ? p.tag1 : "";
+                    tags2[i] = (p.tag2 != null) ? p.tag2 : "";
+                    matches[i] = p.matchPercent + "% Match";
+                }
+
+                if (isAdded()) {
+                    requireActivity().runOnUiThread(() -> {
+                        rv.setAdapter(new ProfileAdapter(requireContext(), names, locations, tags1, tags2, matches));
+                    });
+                }
+            } else {
+                // use sample data
+                if (isAdded()) {
+                    requireActivity().runOnUiThread(() -> {
+                        rv.setAdapter(new ProfileAdapter(requireContext(), ProfileData.names, ProfileData.locations,
+                                ProfileData.tags1, ProfileData.tags2, ProfileData.matches));
+                    });
+                }
+            }
+        });
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         rv.setAdapter(new ProfileAdapter(requireContext(), ProfileData.names, ProfileData.locations,
                 ProfileData.tags1, ProfileData.tags2, ProfileData.matches));

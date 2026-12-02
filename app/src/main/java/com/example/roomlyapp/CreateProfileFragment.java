@@ -14,6 +14,7 @@ import android.widget.Toast;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.concurrent.Executors;
+import java.util.Random;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -58,6 +59,8 @@ public class CreateProfileFragment extends Fragment {
             @Override
             public void onClick(View view) {
 
+                User currentUser = ((MainActivity) requireActivity()).getCurrentUser();
+                int userId = (currentUser != null) ? currentUser.userID : 1;
                 RoomlyDatabase db = RoomlyDatabase.getInstance(requireContext());
 
                 bio = bioVal.getText().toString().trim();
@@ -74,7 +77,9 @@ public class CreateProfileFragment extends Fragment {
                     }
                     else {
                         Executors.newSingleThreadExecutor().execute(() -> {
-                            Profile p = new Profile(1, bio, location, tags, grad, 100);
+                            Random rand = new Random();
+                            int match = rand.nextInt(101);
+                            Profile p = new Profile(userId, bio, location, tags, grad, match);
                             db.profileDAO().insertProfile(p);
                             ((MainActivity) requireActivity()).navigateTo(HomeFragment.class, false);
                         });
